@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hamare Board Exam Ke Center 🏠</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #1a1a2e;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: 'Comic Neue', cursive;
+  }
+
+  .phone-frame {
+    width: 360px;
+    height: 640px;
+    background: #c8996a;
+    border-radius: 30px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 0 60px rgba(0,0,0,0.6);
+    /* Paper texture */
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 28px, rgba(0,0,0,0.04) 28px, rgba(0,0,0,0.04) 29px),
+      repeating-linear-gradient(90deg, transparent, transparent 28px, rgba(0,0,0,0.03) 28px, rgba(0,0,0,0.03) 29px);
+    background-color: #d4a574;
+  }
+
+  /* Top bar */
+  .top-bar {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 90px;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 12px;
+  }
+
+  .avatar-circle {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #4fc3f7, #0288d1);
+    border: 3px solid #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    animation: avatarPop 0.5s ease 0.3s both;
+  }
+
+  @keyframes avatarPop {
+    from { transform: scale(0); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  .username {
+    font-size: 10px;
+    color: #333;
+    font-weight: 700;
+    margin-top: 2px;
+    letter-spacing: 0.5px;
+    animation: fadeIn 0.5s ease 0.6s both;
+  }
+
+  /* Title */
+  .title-block {
+    position: absolute;
+    top: 60px; left: 0; right: 0;
+    text-align: center;
+    z-index: 10;
+    padding: 0 20px;
+  }
+
+  .title-text {
+    font-family: 'Bangers', cursive;
+    font-size: 28px;
+    color: #1a1a1a;
+    line-height: 1.2;
+    text-shadow: 2px 2px 0 rgba(255,255,255,0.4);
+    letter-spacing: 1px;
+  }
+
+  .title-text .typing {
+    display: inline-block;
+    overflow: hidden;
+    white-space: nowrap;
+    border-right: 3px solid #333;
+    animation: typing1 1.2s steps(22) 0.5s both, blink 0.5s step-end infinite alternate;
+    max-width: 0;
+  }
+  .title-text .typing2 {
+    display: block;
+    overflow: hidden;
+    white-space: nowrap;
+    border-right: 3px solid #333;
+    animation: typing2 0.8s steps(14) 1.8s both, blink 0.5s step-end 2.6s infinite alternate;
+    max-width: 0;
+  }
+
+  @keyframes typing1 { from { max-width: 0; } to { max-width: 320px; } }
+  @keyframes typing2 { from { max-width: 0; } to { max-width: 320px; } }
+  @keyframes blink { from { border-color: #333; } to { border-color: transparent; } }
+
+  /* Scene container */
+  .scene-wrap {
+    position: absolute;
+    top: 130px; left: 0; right: 0;
+    height: 380px;
+    overflow: hidden;
+  }
+
+  .scene {
+    position: absolute;
+    width: 100%; height: 100%;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+  }
+  .scene.active { opacity: 1; }
+
+  /* ===== SCENE 1: Park bench ===== */
+  #scene1 .bg {
+    width: 100%; height: 100%;
+    background: linear-gradient(180deg, #fff9c4 0%, #c8e6c9 40%, #a5d6a7 60%, #81c784 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Ground */
+  #scene1 .ground {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 55%;
+    background: linear-gradient(180deg, #a5d6a7, #66bb6a);
+    border-top: 3px solid #4caf50;
+  }
+
+  /* Sun rays */
+  #scene1 .sun {
+    position: absolute;
+    top: 5px; right: 30px;
+    width: 60px; height: 60px;
+    background: radial-gradient(circle, #fff9c4, #ffee58);
+    border-radius: 50%;
+    box-shadow: 0 0 30px 15px rgba(255,235,59,0.4);
+    animation: sunPulse 3s ease-in-out infinite;
+  }
+  @keyframes sunPulse {
+    0%,100% { box-shadow: 0 0 30px 15px rgba(255,235,59,0.4); }
+    50% { box-shadow: 0 0 50px 25px rgba(255,235,59,0.6); }
+  }
+
+  /* Bench */
+  #scene1 .bench {
+    position: absolute;
+    bottom: 55px; left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+  }
+  #scene1 .bench-seat {
+    background: #8d6e63;
+    height: 14px;
+    border-radius: 3px;
+    border: 2px solid #5d4037;
+    position: relative;
+  }
+  #scene1 .bench-seat::before {
+    content: '';
+    position: absolute;
+    top: -20px; left: 0; right: 0;
+    height: 14px;
+    background: #8d6e63;
+    border-radius: 3px;
+    border: 2px solid #5d4037;
+  }
+  #scene1 .bench-legs {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 20px;
+  }
+  #scene1 .bench-leg {
+    width: 10px; height: 30px;
+    background: #795548;
+    border-radius: 2px;
+  }
+
+  /* Main character sitting */
+  #scene1 .char {
+    position: absolute;
+    bottom: 65px; left: 50%;
+    transform: translateX(-50%);
+    animation: charBob 2s ease-in-out infinite;
+  }
+  @keyframes charBob {
+    0%,100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(-5px); }
+  }
+
+  /* SVG character in scene 1 */
+  #scene1 .char svg { display: block; }
+
+  /* Mushrooms in background */
+  #scene1 .mushroom {
+    position: absolute;
+    bottom: 55%;
+  }
+  #scene1 .mushroom1 { left: 20px; bottom: 52%; }
+  #scene1 .mushroom2 { right: 40px; bottom: 56%; }
+
+  /* Birds */
+  .bird {
+    position: absolute;
+    font-size: 16px;
+    animation: birdFly 4s linear infinite;
+  }
+  @keyframes birdFly {
+    from { left: -30px; top: 15%; }
+    to { left: 110%; top: 10%; }
+  }
+  .bird2 { animation-delay: 2s; animation-duration: 5s; font-size: 12px; }
+
+  /* ===== SCENE 2: Exam hall ===== */
+  #scene2 .bg {
+    width: 100%; height: 100%;
+    background: linear-gradient(180deg, #90a4ae 0%, #b0bec5 40%, #eceff1 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Corrugated roof */
+  #scene2 .roof {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 80px;
+    background: repeating-linear-gradient(
+      90deg,
+      #607d8b 0px, #546e7a 5px,
+      #78909c 5px, #607d8b 10px
+    );
+    border-bottom: 4px solid #37474f;
+  }
+
+  /* Exam desks */
+  #scene2 .desk {
+    position: absolute;
+    bottom: 80px; left: 30px;
+  }
+  #scene2 .desk-top {
+    width: 100px; height: 12px;
+    background: #a1887f;
+    border: 2px solid #6d4c41;
+    border-radius: 2px;
+    position: relative;
+  }
+  #scene2 .desk-top::after {
+    content: '';
+    position: absolute;
+    top: -2px; left: 5px; right: 5px; bottom: 2px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 1px;
+  }
+  #scene2 .paper {
+    position: absolute;
+    top: -18px; left: 10px;
+    width: 60px; height: 20px;
+    background: white;
+    border: 1px solid #ccc;
+    transform: rotate(-3deg);
+  }
+  #scene2 .paper::before {
+    content: '';
+    position: absolute;
+    top: 4px; left: 5px; right: 5px; height: 2px;
+    background: #bbb;
+    box-shadow: 0 5px 0 #bbb, 0 10px 0 #bbb;
+  }
+  #scene2 .desk-leg {
+    width: 6px; height: 35px;
+    background: #8d6e63;
+    position: absolute;
+  }
+  #scene2 .desk-leg.left { bottom: -35px; left: 10px; }
+  #scene2 .desk-leg.right { bottom: -35px; right: 10px; }
+
+  /* Invigilator character */
+  #scene2 .invig {
+    position: absolute;
+    bottom: 100px; left: 30px;
+    animation: invigilatorWalk 0.5s ease 0.5s both;
+  }
+  @keyframes invigilatorWalk {
+    from { left: -80px; opacity: 0; }
+    to { left: 30px; opacity: 1; }
+  }
+
+  /* Main char at exam */
+  #scene2 .main-char {
+    position: absolute;
+    bottom: 30px; right: 20px;
+    animation: slideInRight 0.5s ease 0.3s both;
+  }
+  @keyframes slideInRight {
+    from { right: -100px; opacity: 0; }
+    to { right: 20px; opacity: 1; }
+  }
+
+  /* ===== SCENE 3: Brick wall ===== */
+  #scene3 .bg {
+    width: 100%; height: 100%;
+    background: #e0c8b0;
+    position: relative;
+    overflow: hidden;
+  }
+  #scene3 .brick-wall {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    bottom: 50px;
+    background-image:
+      repeating-linear-gradient(
+        180deg,
+        transparent 0px,
+        transparent 24px,
+        rgba(0,0,0,0.15) 24px,
+        rgba(0,0,0,0.15) 26px
+      ),
+      repeating-linear-gradient(
+        0deg,
+        transparent 0px,
+        transparent 48px,
+        rgba(0,0,0,0.1) 48px,
+        rgba(0,0,0,0.1) 50px
+      );
+    background-color: #b05e3a;
+  }
+  #scene3 .char-wall {
+    position: absolute;
+    bottom: 50px; left: 50%;
+    transform: translateX(-50%);
+    animation: wallBounce 0.8s ease 0.3s both;
+  }
+  @keyframes wallBounce {
+    0% { transform: translateX(-50%) scale(0.5); opacity: 0; }
+    60% { transform: translateX(-50%) scale(1.1); }
+    100% { transform: translateX(-50%) scale(1); opacity: 1; }
+  }
+
+  /* ===== SCENE 4: Staircase ===== */
+  #scene4 .bg {
+    width: 100%; height: 100%;
+    background: linear-gradient(180deg, #b3e5fc, #e1f5fe);
+    position: relative;
+    overflow: hidden;
+  }
+  #scene4 .stair {
+    position: absolute;
+    bottom: 20px; left: 20px;
+  }
+  #scene4 .step {
+    background: #f9a825;
+    border: 2px solid #e65100;
+    position: absolute;
+  }
+
+  /* ===== SCENE 5: Result board ===== */
+  #scene5 .bg {
+    width: 100%; height: 100%;
+    background: linear-gradient(180deg, #80deea, #b2ebf2);
+    position: relative;
+    overflow: hidden;
+  }
+  #scene5 .fence {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 90px;
+    background: #546e7a;
+  }
+  #scene5 .fence::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 12px;
+    background: #37474f;
+  }
+  /* Fence bars */
+  #scene5 .fence-bars {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+      90deg,
+      #546e7a 0px, #455a64 8px,
+      transparent 8px, transparent 28px
+    );
+  }
+  #scene5 .notice-board {
+    position: absolute;
+    top: 30px; left: 30px;
+    width: 200px; min-height: 180px;
+    background: #fff9c4;
+    border: 4px solid #f57f17;
+    border-radius: 6px;
+    padding: 10px;
+    animation: boardReveal 0.6s ease 0.5s both;
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.2);
+  }
+  @keyframes boardReveal {
+    from { transform: scale(0.5) rotate(-5deg); opacity: 0; }
+    to { transform: scale(1) rotate(0deg); opacity: 1; }
+  }
+  #scene5 .topa-badge {
+    background: #ffd54f;
+    border: 3px solid #f57f17;
+    border-radius: 50%;
+    width: 50px; height: 50px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    font-family: 'Bangers', cursive;
+    font-size: 10px;
+    position: absolute;
+    top: -15px; left: -15px;
+    animation: spin 1s ease 1.2s both;
+    color: #bf360c;
+  }
+  @keyframes spin {
+    from { transform: rotate(-180deg) scale(0); }
+    to { transform: rotate(0deg) scale(1); }
+  }
+  #scene5 .topper-face {
+    font-size: 40px;
+    text-align: center;
+  }
+  #scene5 .board-text {
+    font-size: 9px;
+    color: #333;
+    line-height: 1.5;
+    margin-top: 4px;
+  }
+  #scene5 .main-char-scene5 {
+    position: absolute;
+    bottom: 90px; right: 20px;
+    animation: charScene5 0.5s ease 0.3s both;
+  }
+  @keyframes charScene5 {
+    from { bottom: -100px; opacity: 0; }
+    to { bottom: 90px; opacity: 1; }
+  }
+
+  /* Bottom emoji bar */
+  .emoji-bar {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 80px;
+    background: #d4a574;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 28px, rgba(0,0,0,0.04) 28px, rgba(0,0,0,0.04) 29px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    z-index: 10;
+  }
+  .emoji-bar span {
+    font-size: 40px;
+    animation: emojiWiggle 2s ease-in-out infinite;
+    display: inline-block;
+    filter: drop-shadow(2px 2px 3px rgba(0,0,0,0.2));
+  }
+  .emoji-bar span:nth-child(2) { animation-delay: 0.3s; }
+  @keyframes emojiWiggle {
+    0%,100% { transform: rotate(-5deg) scale(1); }
+    50% { transform: rotate(5deg) scale(1.1); }
+  }
+
+  /* Scene transition dots */
+  .dots {
+    position: absolute;
+    bottom: 82px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex; gap: 6px;
+    z-index: 15;
+  }
+  .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: rgba(0,0,0,0.2);
+    transition: background 0.3s;
+  }
+  .dot.active { background: #333; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* Speech bubble */
+  .speech-bubble {
+    position: absolute;
+    background: white;
+    border: 3px solid #333;
+    border-radius: 16px;
+    padding: 6px 10px;
+    font-family: 'Bangers', cursive;
+    font-size: 16px;
+    color: #333;
+    white-space: nowrap;
+    animation: bubblePop 0.3s ease both;
+    z-index: 20;
+  }
+  .speech-bubble::after {
+    content: '';
+    position: absolute;
+    bottom: -14px; left: 20px;
+    border: 7px solid transparent;
+    border-top-color: #333;
+  }
+  .speech-bubble::before {
+    content: '';
+    position: absolute;
+    bottom: -10px; left: 22px;
+    border: 5px solid transparent;
+    border-top-color: white;
+    z-index: 1;
+  }
+  @keyframes bubblePop {
+    from { transform: scale(0); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  /* Stars / sparkles */
+  .sparkle {
+    position: absolute;
+    pointer-events: none;
+    animation: sparkleFade 1s ease forwards;
+    font-size: 20px;
+    z-index: 20;
+  }
+  @keyframes sparkleFade {
+    0% { transform: scale(0) rotate(0); opacity: 1; }
+    100% { transform: scale(2) rotate(180deg) translateY(-30px); opacity: 0; }
+  }
+
+  /* Sweat drops */
+  .sweat {
+    position: absolute;
+    font-size: 18px;
+    animation: sweatDrop 1.5s ease-in-out infinite;
+  }
+  @keyframes sweatDrop {
+    0%,100% { transform: translateY(0); opacity: 1; }
+    50% { transform: translateY(15px); opacity: 0.5; }
+  }
+
+  /* Scene slide transitions */
+  .scene { transition: opacity 0.6s ease; }
+
+  /* Exam scene character expressions */
+  .char-expression {
+    animation: expressionChange 0.5s ease infinite alternate;
+  }
+  @keyframes expressionChange {
+    from { transform: scaleY(1); }
+    to { transform: scaleY(1.05); }
+  }
+
+  /* Blink animation for eyes */
+  .eye-blink {
+    animation: blink 4s ease infinite;
+  }
+  @keyframes blink {
+    0%,48%,52%,100% { transform: scaleY(1); }
+    50% { transform: scaleY(0.1); }
+  }
+</style>
+</head>
+<body>
+
+<div class="phone-frame">
+
+  <!-- Top bar -->
+  <div class="top-bar">
+    <div class="avatar-circle">🧑</div>
+    <div class="username">@_cartoonist_official</div>
+  </div>
+
+  <!-- Title -->
+  <div class="title-block">
+    <div class="title-text">
+      <span class="typing">Hamare Board Exam</span>
+      <span class="typing2">Ke Center 🏠</span>
+    </div>
+  </div>
+
+  <!-- Scene Wrapper -->
+  <div class="scene-wrap">
+
+    <!-- SCENE 1: Park bench - Relaxed character -->
+    <div class="scene active" id="scene1">
+      <div class="bg">
+        <div class="sun"></div>
+        <div class="bird">🐦</div>
+        <div class="bird bird2" style="top:25%;animation-delay:1.5s">🐦</div>
+
+        <!-- Mushrooms bg -->
+        <div class="mushroom mushroom1">
+          <svg width="30" height="35" viewBox="0 0 30 35">
+            <ellipse cx="15" cy="14" rx="15" ry="12" fill="#e53935"/>
+            <ellipse cx="9" cy="12" rx="4" ry="3" fill="white" opacity="0.8"/>
+            <ellipse cx="20" cy="10" rx="3" ry="2.5" fill="white" opacity="0.8"/>
+            <rect x="10" y="22" width="10" height="13" rx="4" fill="#f5deb3"/>
+          </svg>
+        </div>
+        <div class="mushroom mushroom2">
+          <svg width="24" height="28" viewBox="0 0 24 28">
+            <ellipse cx="12" cy="11" rx="12" ry="9" fill="#7b1fa2"/>
+            <ellipse cx="7" cy="9" rx="3" ry="2.5" fill="white" opacity="0.8"/>
+            <rect x="8" y="18" width="8" height="10" rx="3" fill="#f5deb3"/>
+          </svg>
+        </div>
+
+        <!-- Bench -->
+        <div class="bench">
+          <div class="bench-seat"></div>
+          <div class="bench-legs">
+            <div class="bench-leg"></div>
+            <div class="bench-leg"></div>
+          </div>
+        </div>
+
+        <!-- Sitting character with big goggles -->
+        <div class="char">
+          <svg width="130" height="160" viewBox="0 0 130 160">
+            <!-- Body - green hoodie sitting -->
+            <!-- Head -->
+            <ellipse cx="65" cy="42" rx="32" ry="34" fill="#f5c09a"/>
+            <!-- Hair -->
+            <ellipse cx="65" cy="14" rx="33" ry="18" fill="#1a1a1a"/>
+            <path d="M32 28 Q30 42 35 52" stroke="#1a1a1a" stroke-width="4" fill="none"/>
+            <path d="M98 28 Q100 42 95 52" stroke="#1a1a1a" stroke-width="4" fill="none"/>
+            <!-- Goggles - huge white circles -->
+            <circle cx="50" cy="48" r="18" fill="white" stroke="#1a1a1a" stroke-width="3"/>
+            <circle cx="80" cy="48" r="18" fill="white" stroke="#1a1a1a" stroke-width="3"/>
+            <!-- Goggle pupils - black -->
+            <circle cx="50" cy="48" r="10" fill="#1a1a1a" class="eye-blink"/>
+            <circle cx="80" cy="48" r="10" fill="#1a1a1a" class="eye-blink"/>
+            <!-- Goggle highlights -->
+            <circle cx="55" cy="42" r="4" fill="white"/>
+            <circle cx="85" cy="42" r="4" fill="white"/>
+            <!-- Goggle bridge -->
+            <rect x="64" y="46" width="4" height="4" rx="1" fill="#888"/>
+            <!-- Smile -->
+            <path d="M48 68 Q65 80 82 68" stroke="#1a1a1a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M48 68 Q65 82 82 68" fill="#e07070" opacity="0.5"/>
+            <!-- Teeth -->
+            <rect x="55" y="68" width="8" height="7" rx="1" fill="white" stroke="#ccc" stroke-width="0.5"/>
+            <rect x="64" y="68" width="8" height="7" rx="1" fill="white" stroke="#ccc" stroke-width="0.5"/>
+            <!-- Body - green hoodie -->
+            <path d="M30 85 Q20 100 22 140 L108 140 Q110 100 100 85 Q90 80 65 82 Q40 80 30 85Z" fill="#4caf50"/>
+            <!-- Hoodie pocket -->
+            <rect x="42" y="108" width="46" height="22" rx="8" fill="#388e3c"/>
+            <!-- Yellow stripes on sleeves -->
+            <rect x="22" y="95" width="18" height="6" rx="3" fill="#fdd835" transform="rotate(-15 22 95)"/>
+            <rect x="90" y="95" width="18" height="6" rx="3" fill="#fdd835" transform="rotate(15 90 95)"/>
+            <!-- Arms crossed -->
+            <path d="M22 88 Q10 105 25 118" stroke="#4caf50" stroke-width="20" fill="none" stroke-linecap="round"/>
+            <path d="M108 88 Q120 105 105 118" stroke="#4caf50" stroke-width="20" fill="none" stroke-linecap="round"/>
+            <!-- Legs sitting -->
+            <path d="M38 138 Q35 155 40 158 L55 158 Q55 145 50 138Z" fill="#455a64"/>
+            <path d="M92 138 Q95 155 90 158 L75 158 Q75 145 80 138Z" fill="#455a64"/>
+            <!-- Shoes -->
+            <ellipse cx="47" cy="159" rx="14" ry="7" fill="#263238"/>
+            <ellipse cx="83" cy="159" rx="14" ry="7" fill="#263238"/>
+          </svg>
+        </div>
+
+        <!-- "Ha Me" text appearing -->
+        <div id="hamText" style="position:absolute;top:10px;left:20px;font-family:'Bangers',cursive;font-size:22px;color:#333;animation:fadeIn 0.5s ease 3s both;opacity:0">
+          H<span style="font-size:18px;opacity:0.7">a</span>M<span style="font-size:14px;opacity:0.5">e</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCENE 2: Exam hall with invigilator -->
+    <div class="scene" id="scene2">
+      <div class="bg">
+        <div class="roof"></div>
+
+        <!-- Desk with paper -->
+        <div class="desk">
+          <div class="desk-top">
+            <div class="paper"></div>
+          </div>
+          <div class="desk-leg left"></div>
+          <div class="desk-leg right"></div>
+        </div>
+
+        <!-- Invigilator (teacher with glasses) -->
+        <div class="invig">
+          <svg width="90" height="130" viewBox="0 0 90 130">
+            <!-- Head -->
+            <ellipse cx="45" cy="32" rx="24" ry="26" fill="#f5c09a"/>
+            <!-- Hair (curly) -->
+            <ellipse cx="45" cy="10" rx="25" ry="14" fill="#4a3728"/>
+            <circle cx="30" cy="12" r="8" fill="#4a3728"/>
+            <circle cx="38" cy="8" r="8" fill="#4a3728"/>
+            <circle cx="52" cy="8" r="8" fill="#4a3728"/>
+            <circle cx="60" cy="12" r="8" fill="#4a3728"/>
+            <!-- Glasses - thin frame -->
+            <rect x="24" y="30" width="16" height="11" rx="5" fill="none" stroke="#333" stroke-width="2"/>
+            <rect x="50" y="30" width="16" height="11" rx="5" fill="none" stroke="#333" stroke-width="2"/>
+            <line x1="40" y1="35" x2="50" y2="35" stroke="#333" stroke-width="1.5"/>
+            <!-- Eyes -->
+            <ellipse cx="32" cy="35" rx="5" ry="4" fill="#333"/>
+            <ellipse cx="58" cy="35" rx="5" ry="4" fill="#333"/>
+            <!-- Smile smug -->
+            <path d="M34 48 Q45 56 56 48" stroke="#333" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <!-- Tie -->
+            <polygon points="45,65 40,72 45,90 50,72" fill="#c62828"/>
+            <polygon points="42,65 48,65 46,70 44,70" fill="#b71c1c"/>
+            <!-- Shirt -->
+            <path d="M18 58 Q10 70 12 120 L78 120 Q80 70 72 58 Q62 52 45 54 Q28 52 18 58Z" fill="#e3f2fd"/>
+            <!-- Jacket lapels -->
+            <path d="M45 54 L30 65 L28 80" stroke="#1565c0" stroke-width="2" fill="none"/>
+            <path d="M45 54 L60 65 L62 80" stroke="#1565c0" stroke-width="2" fill="none"/>
+            <!-- Hand with peace sign -->
+            <circle cx="72" cy="75" r="10" fill="#f5c09a"/>
+            <line x1="70" y1="65" x2="67" y2="58" stroke="#f5c09a" stroke-width="5" stroke-linecap="round"/>
+            <line x1="74" y1="64" x2="76" y2="57" stroke="#f5c09a" stroke-width="5" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <!-- Main character at desk (big goggles, surprised) -->
+        <div class="main-char">
+          <svg width="110" height="150" viewBox="0 0 110 150">
+            <!-- Head -->
+            <ellipse cx="55" cy="40" rx="30" ry="32" fill="#f5c09a"/>
+            <!-- Hair -->
+            <ellipse cx="55" cy="12" rx="31" ry="16" fill="#1a1a1a"/>
+            <!-- Huge goggles -->
+            <circle cx="40" cy="46" r="20" fill="white" stroke="#1a1a1a" stroke-width="3.5"/>
+            <circle cx="70" cy="46" r="20" fill="white" stroke="#1a1a1a" stroke-width="3.5"/>
+            <!-- Pupils -->
+            <circle cx="40" cy="46" r="12" fill="#1a1a1a"/>
+            <circle cx="70" cy="46" r="12" fill="#1a1a1a"/>
+            <!-- Highlights -->
+            <circle cx="46" cy="40" r="5" fill="white"/>
+            <circle cx="76" cy="40" r="5" fill="white"/>
+            <!-- Surprised open mouth -->
+            <ellipse cx="55" cy="68" rx="12" ry="9" fill="#c62828"/>
+            <rect x="46" y="62" width="7" height="8" rx="1" fill="white"/>
+            <rect x="55" y="62" width="7" height="8" rx="1" fill="white"/>
+            <!-- Body -->
+            <path d="M22 75 Q12 90 14 130 L96 130 Q98 90 88 75 Q78 70 55 72 Q32 70 22 75Z" fill="#4caf50"/>
+            <!-- Arm pointing/gesturing -->
+            <path d="M14 82 Q0 95 10 108" stroke="#4caf50" stroke-width="18" fill="none" stroke-linecap="round"/>
+            <!-- Other arm -->
+            <path d="M96 82 Q115 90 108 105" stroke="#4caf50" stroke-width="18" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <!-- Sweat drops -->
+        <div class="sweat" style="top:60px;right:70px;">💧</div>
+        <div class="sweat" style="top:80px;right:55px;animation-delay:0.5s;">💧</div>
+
+        <!-- Speech bubble -->
+        <div class="speech-bubble" style="top:20px;left:100px;font-size:13px;animation-delay:1s">
+          Koi cheating<br>nahi! 😤
+        </div>
+      </div>
+    </div>
+
+    <!-- SCENE 3: Brick wall - character standing -->
+    <div class="scene" id="scene3">
+      <div class="bg">
+        <div class="brick-wall"></div>
+
+        <!-- Character with arms crossed at wall -->
+        <div class="char-wall">
+          <svg width="130" height="170" viewBox="0 0 130 170">
+            <!-- Head -->
+            <ellipse cx="65" cy="42" rx="32" ry="34" fill="#f5c09a"/>
+            <!-- Hair - black with cap vibes -->
+            <ellipse cx="65" cy="14" rx="34" ry="20" fill="#1a1a1a"/>
+            <rect x="31" y="22" width="68" height="8" rx="4" fill="#111"/>
+            <!-- Huge goggles -->
+            <circle cx="50" cy="48" r="19" fill="white" stroke="#1a1a1a" stroke-width="3"/>
+            <circle cx="80" cy="48" r="19" fill="white" stroke="#1a1a1a" stroke-width="3"/>
+            <circle cx="50" cy="48" r="11" fill="#1a1a1a"/>
+            <circle cx="80" cy="48" r="11" fill="#1a1a1a"/>
+            <circle cx="56" cy="42" r="4.5" fill="white"/>
+            <circle cx="86" cy="42" r="4.5" fill="white"/>
+            <!-- Bridge -->
+            <rect x="65" y="46" width="5" height="4" rx="1" fill="#888"/>
+            <!-- Open mouth shocked -->
+            <ellipse cx="65" cy="68" rx="13" ry="10" fill="#c62828"/>
+            <rect x="56" y="62" width="7" height="9" rx="1" fill="white"/>
+            <rect x="65" y="62" width="7" height="9" rx="1" fill="white"/>
+            <!-- Body - lighter green (different shade) -->
+            <path d="M28 85 Q18 100 20 160 L110 160 Q112 100 102 85 Q90 78 65 80 Q40 78 28 85Z" fill="#8bc34a"/>
+            <!-- Arms crossed tightly -->
+            <path d="M20 92 Q8 110 22 122" stroke="#8bc34a" stroke-width="22" fill="none" stroke-linecap="round"/>
+            <path d="M110 92 Q122 110 108 122" stroke="#8bc34a" stroke-width="22" fill="none" stroke-linecap="round"/>
+            <!-- Fist detail -->
+            <ellipse cx="21" cy="123" rx="11" ry="9" fill="#f5c09a"/>
+            <ellipse cx="109" cy="123" rx="11" ry="9" fill="#f5c09a"/>
+          </svg>
+        </div>
+
+        <!-- Frustration marks -->
+        <div style="position:absolute;top:30px;left:30px;font-size:24px;animation:sparkleFade 2s ease infinite">💢</div>
+        <div style="position:absolute;top:50px;right:30px;font-size:20px;animation:sparkleFade 2s ease 0.5s infinite">💢</div>
+      </div>
+    </div>
+
+    <!-- SCENE 4: Staircase / podium with invigilator on top -->
+    <div class="scene" id="scene4">
+      <div class="bg">
+        <!-- Sky gradient already set -->
+
+        <!-- Steps / podium -->
+        <svg style="position:absolute;bottom:20px;left:10px" width="200" height="120" viewBox="0 0 200 120">
+          <!-- Step 3 (top) -->
+          <rect x="60" y="30" width="80" height="30" rx="3" fill="#f9a825" stroke="#e65100" stroke-width="2"/>
+          <!-- Step 2 -->
+          <rect x="30" y="60" width="140" height="30" rx="3" fill="#ffb300" stroke="#e65100" stroke-width="2"/>
+          <!-- Step 1 (base) -->
+          <rect x="0" y="90" width="200" height="30" rx="3" fill="#ffc107" stroke="#e65100" stroke-width="2"/>
+        </svg>
+
+        <!-- Invigilator on top of steps (triumphant) -->
+        <div style="position:absolute;bottom:130px;left:75px;animation:slideDown 0.5s ease 0.5s both;opacity:0" id="invig4">
+          <svg width="80" height="110" viewBox="0 0 80 110">
+            <ellipse cx="40" cy="28" rx="22" ry="24" fill="#f5c09a"/>
+            <ellipse cx="40" cy="8" rx="23" ry="13" fill="#4a3728"/>
+            <circle cx="27" cy="9" r="7" fill="#4a3728"/>
+            <circle cx="34" cy="6" r="7" fill="#4a3728"/>
+            <circle cx="46" cy="6" r="7" fill="#4a3728"/>
+            <circle cx="53" cy="9" r="7" fill="#4a3728"/>
+            <rect x="20" y="26" width="14" height="10" rx="5" fill="none" stroke="#333" stroke-width="1.8"/>
+            <rect x="46" y="26" width="14" height="10" rx="5" fill="none" stroke="#333" stroke-width="1.8"/>
+            <line x1="34" y1="31" x2="46" y2="31" stroke="#333" stroke-width="1.5"/>
+            <ellipse cx="27" cy="31" rx="4" ry="3.5" fill="#333"/>
+            <ellipse cx="53" cy="31" rx="4" ry="3.5" fill="#333"/>
+            <!-- Smug grin -->
+            <path d="M28 44 Q40 54 52 44" stroke="#333" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <!-- Body -->
+            <path d="M14 52 Q6 64 8 105 L72 105 Q74 64 66 52 Q55 46 40 48 Q25 46 14 52Z" fill="#e3f2fd"/>
+            <!-- Peace sign / victory hand -->
+            <circle cx="66" cy="62" r="9" fill="#f5c09a"/>
+            <line x1="64" y1="53" x2="61" y2="47" stroke="#f5c09a" stroke-width="4.5" stroke-linecap="round"/>
+            <line x1="68" y1="53" x2="70" y2="46" stroke="#f5c09a" stroke-width="4.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <!-- Main character looking up amazed -->
+        <div style="position:absolute;bottom:20px;right:15px;animation:slideInRight 0.5s ease 0.2s both;">
+          <svg width="120" height="160" viewBox="0 0 120 160">
+            <ellipse cx="60" cy="42" rx="30" ry="32" fill="#f5c09a"/>
+            <ellipse cx="60" cy="14" rx="31" ry="16" fill="#1a1a1a"/>
+            <!-- Goggles - surprised looking UP -->
+            <circle cx="45" cy="46" r="19" fill="white" stroke="#1a1a1a" stroke-width="3"/>
+            <circle cx="75" cy="46" r="19" fill="white" stroke="#1a1a1a" stroke-width="3"/>
+            <circle cx="45" cy="40" r="11" fill="#1a1a1a"/>
+            <circle cx="75" cy="40" r="11" fill="#1a1a1a"/>
+            <circle cx="50" cy="35" r="4" fill="white"/>
+            <circle cx="80" cy="35" r="4" fill="white"/>
+            <!-- Amazed open mouth -->
+            <ellipse cx="60" cy="68" rx="11" ry="9" fill="#c62828"/>
+            <!-- Body -->
+            <path d="M22 76 Q12 90 14 145 L106 145 Q108 90 98 76 Q86 70 60 72 Q34 70 22 76Z" fill="#4caf50"/>
+            <!-- Arm pointing up -->
+            <path d="M98 82 Q115 75 110 60" stroke="#4caf50" stroke-width="18" fill="none" stroke-linecap="round"/>
+            <circle cx="110" cy="58" r="9" fill="#f5c09a"/>
+          </svg>
+        </div>
+
+        <style>
+          @keyframes slideDown {
+            from { bottom: 200px; opacity: 0; }
+            to { bottom: 130px; opacity: 1; }
+          }
+        </style>
+      </div>
+    </div>
+
+    <!-- SCENE 5: Result notice board -->
+    <div class="scene" id="scene5">
+      <div class="bg">
+        <!-- Sky -->
+        <div style="position:absolute;top:0;left:0;right:0;height:70%;background:linear-gradient(180deg,#87ceeb,#b3e5fc)"></div>
+
+        <!-- Notice board -->
+        <div class="notice-board">
+          <div class="topa-badge">
+            <div>TOPA</div>
+            <div style="font-size:18px">1</div>
+          </div>
+          <div class="topper-face">🤓</div>
+          <div class="board-text">
+            <strong>SHABASH Beta!</strong><br>
+            Safda padhai karo<br>
+            Beta Bacho Beta Padhao<br>
+            <strong style="color:#e65100">99.9%</strong>
+          </div>
+        </div>
+
+        <!-- Fence -->
+        <div class="fence">
+          <div class="fence-bars"></div>
+        </div>
+
+        <!-- Parent and main character looking at board -->
+        <div class="main-char-scene5">
+          <svg width="110" height="140" viewBox="0 0 110 140">
+            <!-- Main char -->
+            <ellipse cx="55" cy="38" rx="28" ry="30" fill="#f5c09a"/>
+            <ellipse cx="55" cy="12" rx="29" ry="15" fill="#1a1a1a"/>
+            <circle cx="40" cy="44" r="18" fill="white" stroke="#1a1a1a" stroke-width="3"/>
+            <circle cx="70" cy="44" r="18" fill="white" stroke="#1a1a1a" stroke-width="3"/>
+            <circle cx="40" cy="44" r="10" fill="#1a1a1a"/>
+            <circle cx="70" cy="44" r="10" fill="#1a1a1a"/>
+            <circle cx="46" cy="38" r="4" fill="white"/>
+            <circle cx="76" cy="38" r="4" fill="white"/>
+            <!-- Sad mouth -->
+            <path d="M44 62 Q55 56 66 62" stroke="#333" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <path d="M22 72 Q14 88 16 130 L94 130 Q96 88 88 72 Q78 66 55 68 Q32 66 22 72Z" fill="#4caf50"/>
+          </svg>
+        </div>
+
+        <!-- Parent character (slightly behind) -->
+        <div style="position:absolute;bottom:90px;right:95px;animation:charScene5 0.5s ease 0.7s both;opacity:0" id="parentChar">
+          <svg width="80" height="120" viewBox="0 0 80 120">
+            <ellipse cx="40" cy="30" rx="22" ry="24" fill="#e8b4a0"/>
+            <ellipse cx="40" cy="10" rx="23" ry="13" fill="#5d4037"/>
+            <ellipse cx="32" cy="36" rx="5" ry="4" fill="#333"/>
+            <ellipse cx="48" cy="36" rx="5" ry="4" fill="#333"/>
+            <path d="M32 48 Q40 42 48 48" stroke="#333" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <path d="M14 50 Q8 62 10 115 L70 115 Q72 62 66 50 Q55 44 40 46 Q25 44 14 50Z" fill="#9c27b0"/>
+          </svg>
+        </div>
+
+        <style>
+          @keyframes charScene5 {
+            from { bottom: -100px; opacity: 0; }
+            to { bottom: 90px; opacity: 1; }
+          }
+        </style>
+
+        <!-- Star sparkles around board -->
+        <div style="position:absolute;top:25px;left:240px;font-size:18px;animation:emojiWiggle 1s ease infinite">⭐</div>
+        <div style="position:absolute;top:40px;left:220px;font-size:14px;animation:emojiWiggle 1.2s ease 0.2s infinite">✨</div>
+        <div style="position:absolute;top:10px;left:250px;font-size:12px;animation:emojiWiggle 0.8s ease 0.4s infinite">⭐</div>
+      </div>
+    </div>
+
+  </div><!-- end scene-wrap -->
+
+  <!-- Dot indicators -->
+  <div class="dots">
+    <div class="dot active" id="dot0"></div>
+    <div class="dot" id="dot1"></div>
+    <div class="dot" id="dot2"></div>
+    <div class="dot" id="dot3"></div>
+    <div class="dot" id="dot4"></div>
+  </div>
+
+  <!-- Bottom emoji bar -->
+  <div class="emoji-bar">
+    <span>🏠</span>
+    <span>😂</span>
+  </div>
+
+</div><!-- end phone-frame -->
+
+<script>
+  const scenes = document.querySelectorAll('.scene');
+  const dots = document.querySelectorAll('.dot');
+  let current = 0;
+  const SCENE_DURATION = [3500, 3200, 3000, 3200, 4000];
+
+  function goToScene(n) {
+    scenes[current].classList.remove('active');
+    dots[current].classList.remove('active');
+    current = n;
+    scenes[current].classList.add('active');
+    dots[current].classList.add('active');
+    scheduleNext();
+  }
+
+  function scheduleNext() {
+    const next = (current + 1) % scenes.length;
+    setTimeout(() => goToScene(next), SCENE_DURATION[current]);
+  }
+
+  // Start the loop
+  scheduleNext();
+
+  // Click to advance
+  document.querySelector('.phone-frame').addEventListener('click', () => {
+    const next = (current + 1) % scenes.length;
+    goToScene(next);
+  });
+</script>
+</body>
+</html>
